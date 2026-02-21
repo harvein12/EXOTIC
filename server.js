@@ -194,4 +194,9 @@ io.on('connection', (socket) => {
     });
 });
 
-server.listen(3000, () => console.log('🔥 SERVER ACTIVO EN PUERTO 3000'));
+// Cambia la última parte de tu archivo por esto:
+const PORT = process.env.PORT || 3000;
+
+server.listen(PORT, () => {
+    console.log(`🔥 SERVER EXOTIC ACTIVO EN PUERTO ${PORT}`);
+});
