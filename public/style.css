@@ -1,0 +1,177 @@
+:root {
+    --bg-dark: #1a000d; --sidebar-bg: #2a0015; --accent: #ff0055;
+    --text-main: #ffe6ea; --text-muted: #b38090; --card-bg: #33001a; --gold-btn: #ffd700;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--bg-dark); color: var(--text-main); overflow: hidden; }
+
+/* Vistas y Secciones */
+.view, .dashboard-section { display: none !important; }
+.view.active { display: flex !important; width: 100vw; height: 100vh; justify-content: center; align-items: center; position: absolute; top: 0; left: 0; }
+#view-dash.active { display: flex !important; align-items: stretch; }
+.dashboard-section.active-sec { display: block !important; animation: fadeIn 0.3s ease-in-out; }
+.hidden { display: none !important; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cajas Centrales */
+.auth-box, .center-box { background: var(--sidebar-bg); padding: 40px; border-radius: 20px; text-align: center; width: 90%; max-width: 500px; border: 1px solid #4a0025; box-shadow: 0 15px 35px rgba(0,0,0,0.6); position: relative; }
+.auth-box h1 { color: var(--accent); letter-spacing: 3px; font-size: 2.5rem; text-shadow: 0 0 10px rgba(255, 0, 85, 0.5); margin-top: 0;}
+.auth-tabs { display: flex; border-bottom: 1px solid #4a0025; margin-bottom: 20px;}
+.tab { background: none; border: none; color: var(--text-muted); padding: 10px; flex-grow: 1; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+.tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.auth-form { display: flex; flex-direction: column; gap: 15px; }
+.auth-form input, .manual-add input { background: #110008; border: 1px solid #4a0025; color: var(--text-main); padding: 12px; border-radius: 8px; font-size: 1rem; }
+.manual-add input { flex-grow: 1; }
+
+/* Dashboard UI */
+.app-container { display: flex; width: 100%; height: 100%; }
+.sidebar { width: 250px; background-color: var(--sidebar-bg); display: flex; flex-direction: column; padding: 20px; border-right: 1px solid #4a0025; }
+.brand h1 { font-size: 1.8rem; color: var(--accent); margin-bottom: 40px; letter-spacing: 2px; }
+.menu { display: flex; flex-direction: column; gap: 15px; flex-grow: 1; }
+.menu a { text-decoration: none; color: var(--text-muted); padding: 10px; border-radius: 8px; cursor: pointer; transition: 0.3s;}
+.menu a.active, .menu a:hover { background: rgba(255, 0, 85, 0.15); color: var(--accent); }
+.logout-btn { margin-top: auto; color: #ff0055 !important; }
+.main-content { flex-grow: 1; overflow-y: auto; padding: 30px; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.stats { display: flex; gap: 15px; }
+.stat-item { background: var(--sidebar-bg); padding: 5px 15px; border-radius: 20px; border: 1px solid #4a0025; font-weight: bold;}
+.section-title { color: var(--accent); margin-bottom: 20px;}
+
+/* Tarjetas de Juego */
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.game-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid #4a0025; transition: 0.3s; }
+.game-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 5px 15px rgba(255, 0, 85, 0.2); }
+.card-image { height: 150px; display: flex; justify-content: center; align-items: center; font-size: 3rem; }
+.card-image.parejas { background: linear-gradient(45deg, #800040, #ff0055); }
+.card-image.grupo { background: linear-gradient(45deg, #4b0082, #9400d3); }
+.card-info { padding: 20px; text-align: center; }
+
+/* SECCIÓN SOCIAL: Confesiones */
+.post-creator { background: var(--card-bg); padding: 20px; border-radius: 15px; border: 1px solid var(--accent); margin-bottom: 30px; box-shadow: 0 0 15px rgba(255, 0, 85, 0.1); }
+.post-creator textarea { width: 100%; background: #110008; border: 1px solid #4a0025; color: var(--text-main); padding: 15px; border-radius: 10px; resize: vertical; min-height: 100px; font-family: inherit; font-size: 1rem; margin-bottom: 10px; }
+.post-creator textarea:focus { outline: none; border-color: var(--accent); }
+.social-post { background: #2a0015; padding: 20px; border-radius: 15px; border: 1px solid #4a0025; margin-bottom: 20px; }
+.social-post-header { display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--text-muted); font-size: 0.9rem; }
+.social-post-text { font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px; font-style: italic;}
+.like-btn { background: transparent; border: 1px solid #ff0055; color: #ff0055; padding: 8px 15px; border-radius: 20px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 5px; font-weight: bold;}
+.like-btn:hover, .like-btn.liked { background: #ff0055; color: white; }
+
+/* NUEVOS BOTONES DE 3 NIVELES (Estilo Sexy / Dark) */
+.btn-nivel { 
+    border: 1px solid #4a0025; 
+    padding: 15px; 
+    border-radius: 15px; /* Bordes redondeados elegantes */
+    font-weight: bold; 
+    font-size: 1.2rem; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5); 
+    letter-spacing: 2px; /* Letras un poco más separadas */
+}
+.btn-nivel:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+/* Degradado vino oscuro y sutil */
+.btn-facil { 
+    background: linear-gradient(to right, #2a0015, #4a0025); 
+    color: #b38090; 
+}
+/* Degradado fucsia/magenta medio */
+.btn-medio { 
+    background: linear-gradient(to right, #4a0025, #800040); 
+    color: #ffe6ea; 
+}
+/* Degradado ardiente con brillo para el nivel más alto */
+.btn-exotic { 
+    background: linear-gradient(to right, #ff0055, #ff4500); 
+    color: white; 
+    border: 1px solid #ff0055;
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.4); /* Resplandor sexy */
+}
+
+/* Botones Varios */
+.main-btn, .play-btn { background: linear-gradient(to right, #ff0055, #ff4500); border: none; padding: 12px 20px; border-radius: 10px; color: white; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3); transition: 0.2s;}
+.main-btn:hover, .play-btn:hover { filter: brightness(1.1); transform: scale(1.02); }
+.btn-exit-game { position: absolute; top: 15px; left: 15px; background: transparent; border: 1px solid #ff0055; color: #ff0055; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+
+/* NUEVO DISEÑO DE PERFIL */
+.profile-card { background: var(--card-bg); padding: 40px; border-radius: 20px; text-align: center; border: 1px solid #4a0025; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 500px; margin: 0 auto; }
+.profile-avatar { font-size: 5rem; margin-bottom: 15px; }
+.profile-stats { display: flex; justify-content: space-around; text-align: center; }
+.p-stat { background: var(--sidebar-bg); padding: 15px; border-radius: 10px; border: 1px solid #4a0025; width: 30%; }
+.p-stat span { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+.p-stat b { font-size: 1.5rem; display: block; margin-top: 5px;}
+
+/* Retos input y utilidades */
+.toxic-input-container { background: linear-gradient(90deg, #500020, #2a0015); padding: 15px; border-radius: 15px; border: 1px solid var(--accent); margin-bottom: 30px; text-align: center; }
+.toxic-input-container input { width: 80%; background: #110008; border: 1px solid #4a0025; color: var(--text-main); padding: 10px; border-radius: 5px; }
+.player-list-container { margin: 20px 0; text-align: left; background: #110008; padding: 10px; border-radius: 8px; min-height: 100px; border: 1px solid #4a0025;}
+.p-row { padding: 8px; border-bottom: 1px solid #2a0015; font-size: 1.1rem;}
+.p-row:last-child { border-bottom: none; }
+.action-card { background: var(--card-bg); padding: 30px 20px; border-radius: 15px; margin: 20px 0; border: 1px solid var(--accent); box-shadow: 0 0 20px rgba(255, 0, 85, 0.15); }
+.controls-decision { display: flex; gap: 10px; margin-top: 15px; }
+.controls-decision button { flex: 1; padding: 15px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; color: white; font-size: 1.1rem;}
+.btn-next { background: #333; }
+.btn-punish { background: linear-gradient(to right, #ff0000, #b30000); }
+/* NUEVOS BOTONES DE 3 NIVELES (Estilo Sexy / Dark) */
+.btn-nivel { 
+    flex: 1; /* <--- ESTA ES LA LÍNEA CLAVE PARA QUE SE ESTIREN LADO A LADO */
+    border: 1px solid #4a0025; 
+    padding: 15px 5px; /* Reduje un poco el padding lateral para que quepan bien */
+    border-radius: 15px; 
+    font-weight: bold; 
+    font-size: 1rem; /* Reduje un poco la fuente para asegurar que el texto quepa */
+    cursor: pointer; 
+    transition: 0.3s; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5); 
+    letter-spacing: 1px;
+    min-width: 0; /* Evita desbordamientos en pantallas pequeñas */
+}
+/* ================= TEMPORIZADOR Y REACCIONES ================= */
+.timer-container { width: 100%; height: 10px; background: #2a0015; border-radius: 5px; margin-top: 20px; overflow: hidden; border: 1px solid #4a0025; }
+.timer-bar { height: 100%; width: 100%; background: linear-gradient(to right, #ff4500, #ff0055); transition: width 1s linear, background-color 0.5s; }
+.timer-bar.warning { background: linear-gradient(to right, #ff0000, #800000); }
+
+.reaction-panel { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+.btn-reaction { background: #2a0015; border: 1px solid var(--accent); font-size: 1.5rem; padding: 10px; border-radius: 50%; cursor: pointer; transition: 0.2s; box-shadow: 0 0 10px rgba(255,0,85,0.2); }
+.btn-reaction:hover { transform: scale(1.2); background: #4a0025; }
+
+.floating-emojis-layer { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; overflow: hidden; }
+.float-emoji { position: absolute; bottom: -50px; font-size: 2rem; animation: floatUp 3s ease-in forwards; opacity: 1; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-50vh) scale(1.5) rotate(15deg); opacity: 0.8; }
+    100% { transform: translateY(-100vh) scale(2) rotate(-15deg); opacity: 0; }
+}
+
+/* Efecto de ruleta para el texto */
+.ruleta-animacion { animation: vibrar 0.1s infinite; color: var(--gold-btn) !important; text-shadow: 0 0 15px var(--gold-btn); }
+@keyframes vibrar { 0% { transform: translate(1px, 1px) rotate(0deg); } 50% { transform: translate(-1px, -1px) rotate(1deg); } 100% { transform: translate(1px, -1px) rotate(-1deg); } }
+/* LISTA DE RETOS PERSONALES */
+.personal-deck-list {
+    margin-top: 15px;
+    max-height: 120px;
+    overflow-y: auto;
+    text-align: left;
+    border-top: 1px solid #4a0025;
+    padding-top: 10px;
+}
+.personal-reto-item {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    border-left: 3px solid var(--accent);
+}
+.personal-reto-item::before {
+    content: '😈';
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+/* Estilizar el scrollbar de la lista */
+.personal-deck-list::-webkit-scrollbar { width: 5px; }
+.personal-deck-list::-webkit-scrollbar-thumb { background: #4a0025; border-radius: 5px; }

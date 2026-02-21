@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXOTIC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="view-auth" class="view active">
+        <div class="auth-box">
+            <h1>EXOTIC</h1>
+            <div class="auth-tabs">
+                <button id="tab-log" class="tab active" onclick="switchAuth('login')">Entrar</button>
+                <button id="tab-reg" class="tab" onclick="switchAuth('register')">Registro</button>
+            </div>
+            <div id="f-login" class="auth-form">
+                <input type="text" id="l-user" placeholder="Tu nombre">
+                <input type="password" id="l-pass" placeholder="Contraseña">
+                <button class="main-btn" onclick="login()">INICIAR SESIÓN</button>
+            </div>
+            <div id="f-register" class="auth-form hidden">
+                <input type="text" id="r-user" placeholder="Tu nombre">
+                <input type="password" id="r-pass" placeholder="Contraseña">
+                <button class="main-btn" onclick="registro()">REGISTRARSE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-dash" class="view">
+        <div class="app-container">
+            <aside class="sidebar">
+                <div class="brand"><h1>EXOTIC</h1></div>
+                <nav class="menu">
+                    <a class="nav-link active" onclick="cambiarSeccion('sec-juegos', this)">Juegos</a>
+                    <a class="nav-link" onclick="cambiarSeccion('sec-social', this)">Social</a>
+                    <a class="nav-link" onclick="cambiarSeccion('sec-tienda', this)">Tienda</a>
+                    <a class="nav-link" onclick="cambiarSeccion('sec-perfil', this)">Perfil</a>
+                    <a onclick="show('view-auth')" class="logout-btn" style="margin-top: 20px; color: #ff0055; cursor: pointer;">Salir de la App</a>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <header class="top-bar">
+                    <span class="username"><span id="user-av">😈</span> <span id="welcome-name">Jugador</span></span>
+                    <div class="stats">
+                        <div class="stat-item gold" id="user-coins">🪙 0</div>
+                        <div class="stat-item gems">💎 0</div>
+                    </div>
+                </header>
+
+                <div class="content-body">
+                    
+                    <div id="sec-juegos" class="dashboard-section active-sec">
+                        <div class="toxic-input-container">
+                            <p>¿TIENES UNA IDEA EXÓTICA?</p>
+                            <div style="display: flex; justify-content: center; gap: 10px;">
+                                <input type="text" placeholder="Escribe un reto secreto aquí..." id="dashboard-custom-challenge" style="flex-grow: 1; max-width: 300px;">
+                                <button class="main-btn" style="width: auto; padding: 10px 20px;" onclick="enviarRetoSecreto()">Añadir</button>
+                            </div>
+                        </div>
+                        <div class="game-grid">
+                            <div class="game-card">
+                                <div class="card-image parejas"><span class="icon">❤️</span></div>
+                                <div class="card-info">
+                                    <h3>Parejas</h3>
+                                    <button class="play-btn" onclick="crear('parejas')">Crear Sala</button>
+                                </div>
+                            </div>
+                            <div class="game-card">
+                                <div class="card-image grupo"><span class="icon">🍷</span></div>
+                                <div class="card-info">
+                                    <h3>Grupo</h3>
+                                    <button class="play-btn" onclick="crear('grupo')">Crear Sala</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="friend-code-section">
+                            <p>¿CÓDIGO DE SALA?</p>
+                            <div class="code-input-group">
+                                <input type="text" placeholder="CÓDIGO" id="code-input">
+                                <button class="main-btn" onclick="unirse()">ENTRAR</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sec-social" class="dashboard-section">
+                        <h2 class="section-title" style="color: var(--accent);">Confesiones Exóticas</h2>
+                        <div class="post-creator">
+                            <textarea id="new-story" placeholder="Confiésate anónimamente..."></textarea>
+                            <button class="main-btn" onclick="publicarHistoria()">Enviar Confesión</button>
+                        </div>
+                        <div id="social-feed">
+                            </div>
+                    </div>
+
+                    <div id="sec-tienda" class="dashboard-section">
+                        <h2 style="color: var(--accent);">Mercado Exótico</h2>
+                        <div class="game-card" style="padding: 50px; text-align: center; border: 1px solid #4a0025;">
+                            <span style="font-size: 4rem;">🔒</span>
+                            <h3 style="margin-top: 15px;">Próximamente</h3>
+                            <p style="color: var(--text-muted);">Estamos creando la mejor tienda de pases y avatares...</p>
+                        </div>
+                    </div>
+
+                    <div id="sec-perfil" class="dashboard-section">
+                        <h2 style="color: var(--accent);">Tu Perfil</h2>
+                        <div class="profile-card">
+                            <div class="profile-avatar">😈</div>
+                            <h3 id="profile-name-display" style="font-size: 2rem; margin: 10px 0;">Jugador</h3>
+                            <div class="profile-rank">Rango: <span style="color: var(--gold-btn);">Tóxico Novato</span></div>
+                            
+                            <hr style="border-color: #4a0025; margin: 20px 0;">
+                            
+                            <div class="profile-stats">
+                                <div class="p-stat"><span>Retos Jugados</span><br><b>0</b></div>
+                                <div class="p-stat"><span>Castigos</span><br><b>0</b></div>
+                                <div class="p-stat"><span>Monedas</span><br><b id="profile-coins-display" style="color: var(--gold-btn);">0</b></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="view-lobby" class="view">
+        <div class="center-box">
+            <button class="btn-exit-game" onclick="abandonarSala()">✖ Salir</button>
+            <h2>SALA: <span id="room-code" style="color:var(--accent);">---</span></h2>
+            
+            <div id="player-list" class="player-list-container"></div>
+            
+            <div class="manual-add" style="margin-top:20px; display:flex; gap:10px;">
+                <input type="text" id="manual-name" placeholder="Añadir amigo">
+                <button class="main-btn" style="width: auto;" onclick="addManual()">Añadir</button>
+            </div>
+            
+            <button id="btn-start" class="main-btn hidden" onclick="iniciar()" style="margin-top: 20px;">🔥 INICIAR JUEGO 🔥</button>
+        </div>
+    </div>
+
+    <div id="view-game" class="view">
+        <div class="center-box" style="max-width: 600px;">
+            <button class="btn-exit-game" onclick="abandonarSala()">✖ Salir</button>
+            <h2 id="turn-display" style="margin-top: 10px;">Turno de...</h2>
+            
+            <div id="main-card" class="action-card">
+                <div id="card-icon" style="font-size: 3rem; margin-bottom: 10px;">🔥</div>
+                <h3 id="card-text">ELIGE TU VENENO</h3>
+                <p id="target-text" style="color: var(--accent); font-weight: bold;"></p>
+            </div>
+            
+            <div id="box-controls" style="display: flex; flex-direction: row; gap: 10px; margin-top: 20px; width: 100%;">
+                <button class="btn-nivel btn-facil" onclick="ask(1)">FÁCIL</button>
+                <button class="btn-nivel btn-medio" onclick="ask(2)">MEDIO</button>
+                <button class="btn-nivel btn-exotic" onclick="ask(3)">EXOTIC</button>
+            </div>
+
+            <div id="box-decision" class="controls-decision hidden">
+                <button class="btn-next" onclick="nextTurn()">Siguiente Turno</button>
+                <button class="btn-punish" onclick="pedirCastigo()">¡No lo hizo!</button>
+            </div>
+            
+            <div id="btn-after-punish" class="controls-decision hidden">
+                <button class="btn-next" onclick="nextTurn()">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
